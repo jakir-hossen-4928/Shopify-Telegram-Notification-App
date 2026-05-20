@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model TelegramSettings {
+  id               String   @id @default(uuid())
+  shop             String   @unique
+  botToken         String?
+  chatId           String?
+  notifyOnOrder        Boolean  @default(true)
+  notifyOnCustomer     Boolean  @default(true)
+  notifyOnSubscription Boolean  @default(true)
+  orderTemplate        String?   @default("🔔 <b>New Order Received!</b>\n\n<b>Order:</b> {order_name}\n<b>Customer:</b> {customer_name}\n<b>Total Price:</b> {total_price} {currency}\n\n<a href='{admin_url}'>View Order in Shopify Admin</a>")
+  customerTemplate     String?   @default("👤 <b>New Customer Created!</b>\n\n<b>Name:</b> {customer_name}\n<b>Email:</b> {customer_email}\n<b>Phone:</b> {customer_phone}\n<b>Country:</b> {customer_country}\n\n<a href='{admin_url}'>View Customer in Shopify Admin</a>")
+  consentTemplate      String?   @default("✉️ <b>New Email Marketing Subscriber!</b>\n\n<b>Email:</b> {email}\n<b>Status:</b> {status}\n<b>Opt-in Level:</b> {opt_in_level}\n\n<a href='{admin_url}'>View Customer in Shopify Admin</a>")
+  subscriptionTemplate String?   @default("💳 <b>New Subscription Contract!</b>\n\n<b>Contract ID:</b> {contract_id}\n<b>Status:</b> {status}\n<b>Next Billing Date:</b> {next_billing_date}\n\n<a href='{admin_url}'>View Contract in Shopify Admin</a>")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
