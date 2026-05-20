@@ -252,5 +252,3 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 | `npx prisma generate` | Generates modern type safety code helper maps for Prisma |
 | `npm run build` | Builds the production bundle |
 | `shopify app deploy` | Uploads settings to Partner Dashboard |
-#   S h o p i f y - T e l e g r a m - N o t i f i c a t i o n - A p p  
- 
